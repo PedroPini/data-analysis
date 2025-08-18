@@ -31,7 +31,7 @@ This interactive web application provides detailed analysis and visualization of
 
 1. Clone the repository:
 ```bash
-git clone [<repository-url>](https://github.com/PedroPini/data-analysis.git)
+git clone https://github.com/PedroPini/data-analysis.git
 cd data-analysis
 ```
 

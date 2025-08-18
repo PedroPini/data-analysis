@@ -2,6 +2,8 @@
 
 A comprehensive Streamlit dashboard for analyzing Australian road fatality data from the Bureau of Infrastructure and Transport Research Economics (BITRE).
 
+### URL: https://data-analysis-mbxmpsrvvn7vdoesfonymu.streamlit.app/
+
 ## Overview
 
 This interactive web application provides detailed analysis and visualization of road fatality statistics across Australia. Users can filter data by year, state, and gender, then explore various trends and patterns through multiple chart types and export capabilities.

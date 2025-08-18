@@ -3,10 +3,15 @@ import streamlit as st
 import pandas as pd
 
 def plot_time_of_day(by_time: pd.DataFrame):
-    """Plot fatalities by time of day to analyze day vs night patterns"""
+    """Plot fatalities by time of day with morning, afternoon, and night split"""
     fig, ax = plt.subplots(figsize=(8, 6))
-    colors = ['#FFA500', '#1f77b4']  # Orange for day, blue for night
-    bars = ax.bar(by_time["Time_Category"], by_time["Fatalities"], color=colors)
+    
+    # Define colors for each category (same order as your df)
+    colors = ['#1f77b4', '#FFA500', '#FF6347']  
+    # blue for morning, orange for afternoon, red for night
+    
+    bars = ax.bar(by_time["Time_Category"], by_time["Fatalities"], 
+                  color=colors[:len(by_time)])  # handles 2 or 3 groups
     
     ax.set_title("Fatalities by Time of Day", fontsize=14, fontweight='bold')
     ax.set_xlabel("Time Period")

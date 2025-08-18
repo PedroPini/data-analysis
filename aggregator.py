@@ -26,26 +26,43 @@ def make_aggs(df: pd.DataFrame):
     
     # Time of day
     if 'Time' in df_copy.columns:
-        df_copy['Time_Category'] = df_copy['Time'].apply(lambda x: 
-            'Night (6PM-6AM)' if pd.notna(x) and (int(str(x)[:2]) >= 18 or int(str(x)[:2]) < 6) 
-            else 'Day (6AM-6PM)')
-        by_time = df_copy.groupby("Time_Category")["Crash ID"].count().rename("Fatalities").reset_index()
+        def categorize_time(x):
+            if pd.isna(x):
+                return None
+            hour = int(str(x)[:2])  # extract hour part safely
+            if 6 <= hour < 12:
+                return 'Morning (6AM-12PM)'
+            elif 12 <= hour < 18:
+                return 'Afternoon (12PM-6PM)'
+            else:
+                return 'Night (6PM-6AM)'
+
+        df_copy['Time_Category'] = df_copy['Time'].apply(categorize_time)
+
+        # ✅ enforce category order here
+        order = ["Morning (6AM-12PM)", "Afternoon (12PM-6PM)", "Night (6PM-6AM)"]
+        df_copy['Time_Category'] = pd.Categorical(
+            df_copy['Time_Category'],
+            categories=order,
+            ordered=True
+        )
+
+        by_time = (
+            df_copy.groupby("Time_Category")["Crash ID"]
+            .count()
+            .rename("Fatalities")
+            .reset_index()
+        )
     else:
-        by_time = pd.DataFrame({'Time_Category': ['Day (6AM-6PM)', 'Night (6PM-6AM)'], 
-                               'Fatalities': [len(df)*0.6, len(df)*0.4]})
+        by_time = pd.DataFrame({
+            'Time_Category': [
+                'Morning (6AM-12PM)',
+                'Afternoon (12PM-6PM)',
+                'Night (6PM-6AM)'
+            ],
+            'Fatalities': [len(df)*0.3, len(df)*0.3, len(df)*0.4]
+        })
     
-    # Vehicle type based on Road User
-    vehicle_mapping = {
-        'Driver': 'Light Vehicle',
-        'Passenger': 'Light Vehicle', 
-        'Motorcyclist': 'Motorcycle',
-        'Pedestrian': 'Pedestrian',
-        'Cyclist': 'Bicycle',
-        'Heavy Vehicle Driver': 'Heavy Vehicle',
-        'Heavy Vehicle Passenger': 'Heavy Vehicle'
-    }
-    df_copy['Vehicle_Category'] = df_copy['Road User'].map(vehicle_mapping).fillna('Other')
-    by_vehicle = df_copy.groupby("Vehicle_Category")["Crash ID"].count().rename("Fatalities").reset_index()
 
     return {
         "by_year": by_year,
@@ -59,5 +76,5 @@ def make_aggs(df: pd.DataFrame):
         "by_user_year": by_user_year,
         "by_age": by_age,
         "by_time": by_time,
-        "by_vehicle": by_vehicle,
+
     }

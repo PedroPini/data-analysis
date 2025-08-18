@@ -37,7 +37,7 @@ c3.metric("Genders Selected", f"{len(gender_filter)}")
 c4.metric("Years Covered", f"{df['Year'].nunique()}")
 
 # --- RAW DATA ---
-with st.expander("Raw Data (filtered)"):
+with st.expander("Raw Data (filtered by left panel)"):
     st.dataframe(df, use_container_width=True)
 
 # --- AGGREGATIONS (for charts & exports) ---

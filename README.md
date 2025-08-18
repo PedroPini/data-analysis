@@ -31,8 +31,8 @@ This interactive web application provides detailed analysis and visualization of
 
 1. Clone the repository:
 ```bash
-git clone <repository-url>
-cd bitre-fatalities-explorer
+git clone [<repository-url>](https://github.com/PedroPini/data-analysis.git)
+cd data-analysis
 ```
 
 2. Create and activate a virtual environment:
@@ -44,6 +44,8 @@ source venv/bin/activate  # On Windows: venv\Scripts\activate
 3. Install dependencies:
 ```bash
 pip install streamlit pandas matplotlib xlsxwriter openpyxl
+or
+pip install -r requirements.txt
 ```
 
 ## Usage

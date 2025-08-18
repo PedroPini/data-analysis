@@ -45,31 +45,31 @@ aggs = make_aggs(df)
 
 # --- CHARTS ---
 st.subheader("Trends & Breakdown")
-with st.expander("Yearly Trend"):
+with st.expander("Yearly Road Fatalities"):
     plot_yearly_trend(aggs["by_year"])
 
-with st.expander("State Over Time"):
+with st.expander("Fatalities by State over Time"):
     plot_state_over_time(aggs["by_state_year"])
 
-with st.expander("Monthly Distribution"):
+with st.expander("Fatalities by Month"):
     plot_month_distribution(aggs["by_month"])
 
-with st.expander("Day of the Week"):
+with st.expander("Fatalities by Day of the Week"):
     plot_day_of_week(aggs["by_day"])
 
-with st.expander("Gender Distribution"):
+with st.expander("Fatalities by Gender"):
     plot_gender_distribution(aggs["by_gender"])
 
-with st.expander("Speed Limit Breakdown"):
+with st.expander("Fatalities by Speed Limit"):
     plot_speed_limit(aggs["by_speed"])
 
-with st.expander("Road User Breakdown"):
+with st.expander("Fatalities by Road User"):
     plot_road_user(aggs["by_user_year"])
 
-with st.expander("Age Distribution"):
+with st.expander("Fatalities by Age group"):
     plot_age_distribution(aggs["by_age"])
 
-with st.expander("Time of Day Analysis"):
+with st.expander("Fatalities by Time of Day"):
     plot_time_of_day(aggs["by_time"])
 
 
